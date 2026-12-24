@@ -174,6 +174,21 @@ footer{background:var(--ni);color:#B9C5F0;padding:30px var(--pad);display:flex;j
  .ab img{min-height:0;aspect-ratio:1.15}.ab .t{padding:60px 20px 80px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* telefon */
+@media (max-width:860px){
+ .hb{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center}.hb>div{display:contents}.hb .pt{width:112px}.hb p{font-size:18px}.hb .go{grid-column:1/-1;margin:4px 0 0}
+ .go{text-align:center}.hb .go,.gk .go,.si .go{display:block;width:100%;padding:20px 8px;font-size:min(18px,4.6vw)}
+ .cp{font-size:min(7vw,3.8vh);font-size:min(7vw,3.8svh);line-height:1.04}.js .cp{bottom:clamp(14px,2.8vh,22px)}
+ .cols{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;border-top:3px solid var(--ni)}.js .cols{inset:34% 0 0;border-top:0}.js .bh{height:34%}
+ .co,.js .co{flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:16px;padding:0 20px;min-height:52px;height:auto;border-right:0;border-bottom:2px solid var(--ni);box-shadow:none}.js .co{min-height:0}.co:first-child{border-top:2px solid var(--ni)}
+ .co span{writing-mode:horizontal-tb;transform:none;font-size:min(22px,3.3vh);line-height:1.1}
+ .tg{width:62px;height:32px;padding:0;border-radius:99px;box-shadow:0 0 0 2.5px var(--pl)}
+ .tg u{left:4px;right:auto;top:4px;bottom:4px;width:24px;height:auto;border-radius:50%;transform:translateX(calc(var(--k,1)*30px))}.tg u::before,.tg u::after{display:none}
+ .mt{padding-left:0}.mt h2{padding:0 20px}
+ .many .opts label,.many .opts span{height:100%}.many .opts span{display:flex;align-items:center;line-height:1.2;font-size:17px}
+ .js-f .pr{margin-bottom:26px}.go-on{padding-top:82px!important}.sp h3,.q .ql label,.q .lg{font-size:min(29px,7.4vw)}.q .h{margin-top:14px;font-size:17px;line-height:1.4}.qa{margin-top:22px}.q textarea{min-height:104px}.opts span{padding:12px 14px}.js-f .sp{min-height:0}
+ .nx{gap:22px;margin-top:22px}.nx .go{flex:1;padding:19px 18px}.bk{padding:20px 6px}
+}
 </style></head><body>
 <header class="top" id="top"><a class="wm" href="#hero">Tim Cooper</a><nav aria-label="Page"><a href="#roles">Letting go</a><a href="#work">What we work on</a><a href="#ways">Two ways in</a><a class="go" href="#start">Apply</a></nav></header>
 <main>
@@ -258,12 +273,13 @@ var Z=document.documentElement;Z.classList.add('js');
 var co=[].slice.call($('cols').children),cp=[].slice.call(document.querySelectorAll('.cp')),sp=[].slice.call(document.querySelectorAll('.co span')),sv=$('sv'),sc=$('roles'),wl=[].slice.call($('wl').children),rg=$('rg');
 // pokusaj: kolone 1,3,6 se obore pa se same vrate; zatim svih osam po redu (poslednji: onaj kome je najteze)
 var tr={1:[.13,.2],3:[.155,.215],6:[.18,.23]},ord=[2,7,4,0,5,3,1,6],CP=[[-1,.115],[.13,.29],[.305,.41],[.425,.565],[.61,.745]],pw=[];
+var mb=innerWidth<=860;addEventListener('resize',function(){mb=innerWidth<=860});
 function step(p){
  var sum=0;co.forEach(function(c,i){var k=1,t=tr[i];if(t){k=1-ez(sg(p,t[0],t[0]+.016))+ez(sg(p,t[1],t[1]+.01))}
   var a=.445+ord.indexOf(i)*.032;k=Math.min(k,1-ez(sg(p,a,a+.022)));sum+=1-k;
   var j=(p>.3&&p<.41&&k==1)?Math.sin(p*2600+i*1.7)*sg(p,.3,.32)*(1-sg(p,.39,.41)):0;// drhte od straha
-  var fa=sg(p,.755+((i*5)%8)*.009,.83+((i*5)%8)*.009),y=fa*fa*112,ro=fa*((i%2?1:-1)*(3+i%3*2));
-  c.style.setProperty('--k',k.toFixed(3));c.style.transform='translate('+(j*2.2).toFixed(2)+'px,'+y.toFixed(2)+'%) rotate('+ro.toFixed(2)+'deg)';c.style.visibility=fa>=1?'hidden':'visible';
+  var fa=sg(p,.755+((i*5)%8)*.009,.83+((i*5)%8)*.009),y=mb?fa*fa*innerHeight*.8:fa*fa*112,ro=fa*((i%2?1:-1)*(3+i%3*2))*(mb?1.6:1);
+  c.style.setProperty('--k',k.toFixed(3));c.style.transform='translate('+(j*2.2).toFixed(2)+'px,'+y.toFixed(2)+(mb?'px':'%')+') rotate('+ro.toFixed(2)+'deg)';c.style.visibility=fa>=1?'hidden':'visible';
   sp[i].style.color=k<.5?'#A9BCFF':''});
  var n=ez(sg(p,.567,.608)),g=$('sv').querySelector('.bg'),h=ez(sg(p,.75,.8));g.style.setProperty('--n',n.toFixed(3));g.style.opacity=(1-h).toFixed(3);sv.style.setProperty('--w',(n>.5?100:0)+'%');
  $('rv').style.visibility=p>.74?'visible':'hidden';
